@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#18243c">
+<title>Warna Baru di Hari-Hariku — Fattah & Nadya</title>
+<style>
+:root{--ink:#263047;--pink:#f18caf;--cream:#fff8f1;--glass:#ffffffd9}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#17243c,#54436b);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{color:white;text-align:center;padding:22px 14px 14px}
+header h1{font-size:clamp(23px,5vw,36px);margin:0 0 6px}
+header p{margin:0;color:#e5d8ee;font-size:14px}
+main{max-width:920px;margin:auto;padding:12px}
+.panel{background:#fff9f5;border-radius:26px;padding:14px;box-shadow:0 18px 50px #080d1c66}
+.uploads{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:3px 0 13px}
+.upload{display:block;background:#fff0f5;border:1px dashed #d99ab5;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:700}
+.upload input{display:block;width:195px;max-width:100%;margin-top:6px;font-size:12px}
+.stage{height:530px;position:relative;overflow:hidden;border-radius:21px;background:#a8d7e9;perspective:900px;isolation:isolate}
+.sky{position:absolute;inset:0;background:linear-gradient(#86c8ec 0%,#d7eff4 58%,#f6d9c6 100%);transition:background 1s}
+.sun{position:absolute;width:72px;height:72px;border-radius:50%;background:#fff3bd;top:75px;right:12%;box-shadow:0 0 45px #fff4bd99}
+.cloud{position:absolute;top:75px;left:12%;font-size:52px;filter:drop-shadow(0 7px 5px #46608022);opacity:.8}
+.cloud.two{left:auto;right:28%;top:135px;font-size:38px}
+.far{position:absolute;bottom:30%;left:-10%;width:120%;height:190px;background:#8ab6a0;clip-path:polygon(0 80%,18% 35%,35% 68%,53% 18%,72% 63%,88% 28%,100% 72%,100% 100%,0 100%);transform:translateZ(-130px) scale(1.2);opacity:.9}
+.ground{position:absolute;bottom:0;left:-15%;width:130%;height:36%;background:linear-gradient(90deg,#719a79,#9fbd8a,#6f9878);transform:rotateX(52deg) translateY(30px) scale(1.15);transform-origin:bottom}
+.path{position:absolute;bottom:-5%;left:37%;width:28%;height:45%;background:linear-gradient(90deg,#c6a98c,#e4c9a9,#c4a384);clip-path:polygon(37% 0,63% 0,100% 100%,0 100%);transform:translateZ(12px)}
+.tree{position:absolute;bottom:27%;font-size:90px;filter:drop-shadow(9px 9px 4px #314d3a55);transform:translateZ(35px)}
+.tree.left{left:3%}.tree.right{right:3%;font-size:78px}
+.bench{position:absolute;bottom:26%;left:50%;transform:translateX(-50%) translateZ(70px);font-size:58px;filter:drop-shadow(8px 9px 4px #3335)}
+.sceneTag{position:absolute;z-index:8;top:12px;left:12px;background:#ffffffdf;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:800}
+.dialogue{position:absolute;z-index:10;top:56px;left:50%;transform:translateX(-50%);width:min(92%,650px);min-height:102px;background:#fffffff0;border:1px solid #ffffff;border-radius:20px;padding:13px 16px;text-align:center;box-shadow:0 12px 28px #24334b33}
+.speaker{font-weight:850;color:#d45f91;margin-bottom:5px}
+.words{font-size:15px;line-height:1.48}
+.people{position:absolute;z-index:7;bottom:12px;left:0;right:0;display:flex;justify-content:center;align-items:flex-end;gap:clamp(42px,15vw,130px);transform-style:preserve-3d}
+.person{width:105px;text-align:center;transition:transform .75s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(8px 9px 4px #26304730)}
+.person.walk{transform:translateY(-13px) translateX(9px) rotateY(-7deg)}
+.person.turn{transform:rotateY(14deg) translateY(-5px)}
+.name{display:inline-block;background:#ffffffed;border-radius:30px;padding:3px 11px;font-size:13px;font-weight:850;margin-bottom:5px}
+.head{width:76px;height:76px;border-radius:50%;margin:auto;background:linear-gradient(145deg,#ffe2d3,#e7b9a5);border:4px solid white;overflow:hidden;box-shadow:0 7px 14px #24304733}
+.head img{width:100%;height:100%;object-fit:cover;display:none}
+.bodyStick{height:105px;width:6px;background:#34415a;border-radius:8px;margin:auto;position:relative}
+.bodyStick:before{content:"";position:absolute;top:22px;left:-23px;width:52px;height:6px;background:#34415a;border-radius:8px;transform:rotate(-10deg)}
+.legs{display:flex;justify-content:center;gap:22px}
+.legs i{display:block;width:6px;height:48px;border-radius:8px;background:#34415a;transform:rotate(12deg)}
+.legs i:last-child{transform:rotate(-12deg)}
+.prop{position:absolute;z-index:6;bottom:27%;left:50%;transform:translateX(-50%) translateZ(100px);font-size:42px;filter:drop-shadow(5px 7px 4px #25304744)}
+.spark{position:absolute;z-index:9;top:180px;right:15%;font-size:25px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(10deg)}}
+.stage.rain .sky{background:linear-gradient(#536985,#9aabc1 65%,#a6b3ad)}
+.stage.rain .sun{display:none}
+.stage.rain:after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(105deg,transparent 0 17px,#ffffff80 18px 19px,transparent 20px 35px);opacity:.35;animation:rain .4s linear infinite}
+@keyframes rain{to{background-position:0 35px}}
+.stage.night .sky{background:linear-gradient(#182542,#4e5d82 65%,#e4a98c)}
+.stage.night .sun{background:#fff1c9;width:48px;height:48px;box-shadow:0 0 35px #fff4bd}
+.stage.night .far{background:#364b58}
+.stage.night .ground{background:linear-gradient(90deg,#344d4b,#53675a,#344d4b)}
+.stage.city .far{background:#9aa9b4;clip-path:polygon(0 55%,10% 55%,10% 12%,22% 12%,22% 42%,32% 42%,32% 0,47% 0,47% 60%,60% 60%,60% 20%,74% 20%,74% 48%,88% 48%,88% 8%,100% 8%,100% 100%,0 100%)}
+.stage.city .tree{display:none}
+.stage.city .ground{background:linear-gradient(90deg,#737c89,#9a9ca0,#747d89)}
+.stage.room .sky{background:linear-gradient(#f1d5c5,#f8e9d8 70%,#c69d83)}
+.stage.room .far{background:#c58c70;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);height:45%;bottom:20%}
+.stage.room .ground{background:linear-gradient(90deg,#a87b65,#d3a68b,#a87b65)}
+.stage.room .tree{display:none}
+.progress{height:7px;background:#f2dce6;border-radius:20px;overflow:hidden;margin:13px 0}
+.progress span{display:block;height:100%;width:0;background:#e77fa7;transition:width .3s}
+.controls{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+button{border:0;border-radius:30px;padding:11px 17px;background:#e77fa7;color:white;font-weight:800;font-size:14px;cursor:pointer}
+button.alt{background:white;color:#985775;border:1px solid #e9c3d3}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible{outline:3px solid #18243c;outline-offset:3px}
+.hint{text-align:center;color:#856f7b;font-size:12px;line-height:1.5;margin:13px 3px 3px}
+.end{display:none;text-align:center;padding:18px 8px 6px}
+.end h2{color:#bd5d86}
+.end p{line-height:1.7}
+#forgive{background:#fff0f5;color:#a64e76;border:1px solid #eab7cc}
+#emojis{font-size:34px;letter-spacing:7px;min-height:45px;margin-top:12px}
+@media(max-width:520px){.stage{height:520px}.dialogue{top:58px;min-height:110px}.words{font-size:14px}.head{width:68px;height:68px}.person{width:90px}.bodyStick{height:93px}.legs i{height:42px}.tree{font-size:70px}.tree.right{font-size:62px}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Warna Baru di Hari-Hariku 🤍</h1>
+<p>Sebuah cerita baru tentang Fattah dan Nadya</p>
+</header>
+<main>
+<section class="panel">
+<div class="uploads">
+<label class="upload">Foto wajah Fattah<input id="fUpload" type="file" accept="image/*"></label>
+<label class="upload">Foto wajah Nadya<input id="nUpload" type="file" accept="image/*"></label>
+</div>
+<div class="stage" id="stage">
+<div class="sky"></div><div class="sun"></div><div class="cloud">☁️</div><div class="cloud two">☁️</div>
+<div class="far"></div><div class="ground"></div><div class="path"></div>
+<div class="tree left">🌳</div><div class="tree right">🌲</div><div class="bench">🪑</div>
+<div class="sceneTag" id="tag">Bab 1 · Hari yang biasa</div>
+<div class="dialogue" aria-live="polite" aria-atomic="true"><div class="speaker" id="speaker">Narator</div><div class="words" id="words">Ada hari-hari yang terasa biasa, sampai seseorang datang dan membuatnya berbeda.</div></div>
+<div class="prop" id="prop">🌼</div><div class="spark" aria-hidden="true">✨</div>
+<div class="people">
+<div class="person" id="fattah"><div class="name">Fattah</div><div class="head"><img id="fPhoto" alt="Foto Fattah"></div><div class="bodyStick"></div><div class="legs"><i></i><i></i></div></div>
+<div class="person" id="nadya"><div class="name">Nadya</div><div class="head"><img id="nPhoto" alt="Foto Nadya"></div><div class="bodyStick"></div><div class="legs"><i></i><i></i></div></div>
+</div>
+</div>
+<div class="progress" role="progressbar" aria-label="Kemajuan cerita" aria-valuemin="0" aria-valuemax="100"><span id="bar"></span></div>
+<div class="controls">
+<button class="alt" id="prev" aria-label="Scene sebelumnya">← Sebelumnya</button>
+<button id="next" aria-label="Scene berikutnya">Mulai cerita →</button>
+<button class="alt" id="auto" aria-label="Putar otomatis">▶ Putar otomatis</button>
+</div>
+<p class="hint">Unggah foto kalian di atas. Foto akan tersimpan otomatis di browser ini untuk seterusnya!</p>
+<div class="end" id="end" aria-live="polite">
+<h2>Untuk Nadya, dari Fattah 🤍</h2>
+<p>Nadya, terima kasih karena pernah hadir dan menjadi bagian dari cerita hidupku. Mungkin kita bukan dua orang yang selalu sempurna. Ada hari ketika kita tertawa, ada hari ketika kita berbeda pendapat, dan ada saatnya kita perlu belajar memahami satu sama lain.</p>
+<p>Aku bersyukur untuk setiap percakapan, perhatian kecil, dan kenangan yang sudah kita buat. Terima kasih sudah memberi warna pada hari-hariku. Kalau suatu saat keadaan terasa sulit, semoga kita tetap memilih untuk berbicara baik-baik, saling menghargai, dan memperbaiki diri.</p>
+<p>Aku juga masih belajar menjadi seseorang yang lebih sabar dan lebih baik. Maaf untuk kata-kata atau sikapku yang pernah membuatmu sedih. Semoga cerita kita terus dipenuhi hal-hal baik. Terima kasih sudah datang di kehidupanku, Nadya. 🌷</p>
+<button id="forgive">Okey, kita saling memaafkan 🤍</button>
+<div id="emojis"></div>
+</div>
+</section>
+</main>
+<script>
+const scenes=[
+["Bab 1 · Hari yang biasa","Narator","Hari itu berjalan seperti biasanya. Fattah melewati taman kota sambil menikmati udara sore. Tidak ada yang istimewa… setidaknya, begitu pikirnya.","","🌼","walk",""],
+["Bab 1 · Pertemuan kecil","Narator","Di dekat bangku taman, sebuah buku terjatuh dari tas seorang perempuan. Fattah melihatnya dan segera mengambil buku itu.","","📖","walk",""],
+["Bab 1 · Pertemuan kecil","Fattah","Kak, bukunya jatuh. Ini punya kamu, kan?","","📖","turn",""],
+["Bab 1 · Pertemuan kecil","Nadya","Aduh, iya! Makasih banyak ya. Hampir aja bukuku hilang.","","📖","turn",""],
+["Bab 1 · Pertemuan kecil","Fattah","Sama-sama. Aku Fattah. Kamu sering ke taman sini?","","🌷","walk",""],
+["Bab 1 · Pertemuan kecil","Nadya","Aku Nadya. Kadang-kadang kalau mau cari suasana tenang. Senang kenalan sama kamu!","","🌷","turn",""],
+["Bab 2 · Obrolan sore","Narator","Mereka duduk di bangku taman. Obrolan sederhana berubah menjadi cerita tentang hobi, musik, makanan, dan hal-hal kecil yang mereka sukai.","","🧋","turn",""],
+["Bab 2 · Obrolan sore","Nadya","Ternyata kita punya beberapa kesukaan yang sama, ya! Seru juga ngobrol sama kamu.","","🧋","turn",""],
+["Bab 2 · Obrolan sore","Fattah","Iya, aku juga nyaman ngobrol sama kamu. Nggak terasa sudah sore aja.","","🌇","walk",""],
+["Bab 2 · Obrolan sore","Nadya","Waktu memang cepat kalau lagi ngobrol seru, hehehe.","","🌇","turn",""],
+["Bab 3 · Hujan mendadak","Narator","Tiba-tiba awan menggelap. Hujan turun dan mereka berteduh di halte kecil dekat taman.","rain","☔","walk",""],
+["Bab 3 · Hujan mendadak","Fattah","Untung ada tempat berteduh. Kamu nggak kehujanan, kan?","rain","☔","turn",""],
+["Bab 3 · Hujan mendadak","Nadya","Nggak kok. Makasih sudah perhatian. Hujannya malah bikin suasananya jadi adem.","rain","☔","turn",""],
+["Bab 3 · Hujan mendadak","Narator","Sambil menunggu hujan reda, mereka bertukar cerita dan tertawa. Momen singkat itu menjadi kenangan yang hangat.","rain","☕","walk",""],
+["Bab 4 · Semakin akrab","Narator","Sejak hari itu, Fattah dan Nadya mulai sering bertukar pesan. Kadang mengirim cerita lucu, kadang saling menyemangati.","night","📱","turn",""],
+["Bab 4 · Semakin akrab","Fattah","Hari ini gimana, Nadya? Semoga ada hal baik yang terjadi, ya.","night","💬","turn",""],
+["Bab 4 · Semakin akrab","Nadya","Hari ini lumayan melelahkan, tapi sekarang jadi lebih ceria karena ada yang ngajak ngobrol. Kamu sendiri gimana?","night","💬","turn",""],
+["Bab 4 · Semakin akrab","Fattah","Aku juga baik. Jangan lupa istirahat, ya. Besok kita jalani hari dengan semangat lagi!","night","🌙","walk",""],
+["Bab 5 · Salah paham","Narator","Suatu hari, kesibukan membuat pesan mereka tidak selalu dibalas cepat. Nadya sempat mengira Fattah sedang menjauh.","room","📱","turn",""],
+["Bab 5 · Salah paham","Nadya","Fattah, akhir-akhir ini kamu sibuk banget, ya? Aku sempat berpikir kamu nggak mau ngobrol lagi.","room","💭","turn",""],
+["Bab 5 · Salah paham","Fattah","Maaf ya, Nadya. Aku bukan sengaja menjauh. Ada beberapa hal yang harus aku selesaikan. Seharusnya aku bilang dari awal.","room","💬","turn",""],
+["Bab 5 · Saling memahami","Nadya","Makasih sudah jelasin. Lain kali kabari aku, ya. Aku juga akan belajar untuk nggak langsung berprasangka.","room","🤍","turn",""],
+["Bab 5 · Saling memahami","Fattah","Iya. Kalau ada yang mengganjal, kita bicarakan baik-baik. Aku ingin kita saling menghargai.","room","🤍","walk",""],
+["Bab 6 · Perasaan jujur","Narator","Hari demi hari berlalu. Fattah menyadari bahwa kehadiran Nadya membuat banyak hal sederhana terasa lebih menyenangkan.","night","✨","walk",""],
+["Bab 6 · Perasaan jujur","Fattah","Nadya, ada sesuatu yang ingin aku sampaikan. Aku senang bisa mengenal kamu. Maukah kamu menjalani hubungan yang lebih dekat denganku?","night","🌹","turn",""],
+["Bab 6 · Perasaan jujur","Nadya","Aku senang kamu jujur, Fattah. Aku juga punya perasaan yang sama. Kita jalani pelan-pelan, saling mengenal dan saling menjaga, ya.","night","🌹","turn",""],
+["Bab 6 · Awal cerita baru","Narator","Mereka tersenyum. Bukan karena semuanya akan selalu mudah, tetapi karena mereka ingin belajar melangkah dengan saling menghargai.","night","🤍","walk",""],
+["Bab 7 · Kenangan","Narator","Ada tawa, obrolan panjang, hari yang sibuk, dan hal-hal sederhana yang kelak menjadi kenangan berharga. Setiap momen punya ceritanya sendiri.","city","🎈","turn",""],
+["Bab 7 · Kenangan","Fattah","Terima kasih sudah menjadi bagian dari hari-hariku, Nadya. Kehadiranmu membuat banyak hal terasa lebih berwarna.","city","🌷","turn",""],
+["Bab 7 · Kenangan","Nadya","Terima kasih juga, Fattah. Semoga kita selalu bisa saling mendukung dan menjadi versi diri yang lebih baik.","city","🌷","turn",""],
+["Penutup · Untuk Nadya","Narator","Dan cerita ini belum selesai. Selama masih ada kebaikan, komunikasi, dan rasa saling menghargai, selalu ada kesempatan untuk membuat kenangan baru.","night","🤍✨","walk",""]
+];
+
+let idx = 0;
+let timer = null;
+const el = id => document.getElementById(id);
+
+function loadSavedPhotos() {
+  const savedFattah = localStorage.getItem('fotoFattah');
+  const savedNadya = localStorage.getItem('fotoNadya');
+  
+  if (savedFattah) {
+    el("fPhoto").src = savedFattah;
+    el("fPhoto").style.display = "block";
+  }
+  if (savedNadya) {
+    el("nPhoto").src = savedNadya;
+    el("nPhoto").style.display = "block";
+  }
+}
+
+function draw(){
+  const s = scenes[idx];
+  el("tag").textContent = s[0];
+  el("speaker").textContent = s[1];
+  el("words").textContent = s[2];
+  el("stage").className = "stage " + s[3];
+  el("prop").textContent = s[4];
+
+  el("fattah").className = "person " + (s[5] === "walk" ? "walk" : s[5] === "turn" ? "turn" : "");
+  el("nadya").className = "person " + (idx % 2 ? "turn" : "walk");
+
+  const pct = (idx + 1) / scenes.length * 100;
+  el("bar").style.width = pct + "%";
+  el("bar").parentElement.setAttribute("aria-valuenow", Math.round(pct));
+
+  el("prev").disabled = idx === 0;
+  if (idx === 0) {
+    el("next").textContent = "Mulai cerita →";
+  } else if (idx === scenes.length - 1) {
+    el("next").textContent = "Pesan penutup →";
+  } else {
+    el("next").textContent = "Lanjut →";
+  }
+  el("end").style.display = "none";
+}
+
+function showEnd(){
+  el("end").style.display = "block";
+  stop();
+  el("end").scrollIntoView({behavior: "smooth", block: "center"});
+}
+
+function stop(){
+  if (timer) { clearInterval(timer); timer = null; }
+  el("auto").textContent = "▶ Putar otomatis";
+}
+
+function next(){
+  if (idx < scenes.length - 1) {
+    idx++;
+    draw();
+  } else {
+    showEnd();
+  }
+}
+
+function prev(){
+  if (idx > 0) {
+    idx--;
+    draw();
+  }
+}
+
+el("next").onclick = next;
+el("prev").onclick = prev;
+
+el("auto").onclick = () => {
+  if (timer) { stop(); return; }
+  el("auto").textContent = "Ⅱ Jeda";
+  timer = setInterval(() => {
+    if (idx < scenes.length - 1) {
+      next();
+    } else {
+      showEnd();
+    }
+  }, 4300);
+};
+
+function upload(inputId, imgId, storageKey){
+  el(inputId).addEventListener("change", e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      const base64Url = event.target.result;
+      const img = el(imgId);
+      
+      img.src = base64Url;
+      img.style.display = "block";
+      
+      try {
+        localStorage.setItem(storageKey, base64Url);
+      } catch (err) {
+        console.warn("Memori browser penuh.");
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+upload("fUpload", "fPhoto", "fotoFattah");
+upload("nUpload", "nPhoto", "fotoNadya");
+
+el("forgive").onclick = () => {
+  el("emojis").textContent = "🤍 🫂 🙆🏻‍♀️ 🌹 💐";
+  el("forgive").textContent = "Terima kasih sudah membaca 🤍";
+  el("forgive").disabled = true;
+};
+
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input, textarea")) return;
+  if (e.key === "ArrowRight" || e.key === " ") {
+    e.preventDefault();
+    next();
+  } else if (e.key === "ArrowLeft") {
+    e.preventDefault();
+    prev();
+  }
+});
+
+loadSavedPhotos();
+draw();
+</script>
+</body>
+</html>
